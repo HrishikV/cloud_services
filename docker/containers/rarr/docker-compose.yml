@@ -1,0 +1,61 @@
+networks:
+  net:
+    driver: bridge
+  qbit_default:
+    external: true
+services:
+  radarr:
+    image: linuxserver/radarr
+    restart: unless-stopped
+    volumes:
+      - "/ext_hdd/config/radarr:/config" # config directory for radarr
+      - "/ext_hdd/media/:/media" # where radarr will copy your movies. add as many of these as you need
+    environment:
+      - PUID=1000 # Replace with your local user ID
+      - PGID=1000 # Replace with your local group ID
+    networks:
+      net:
+        aliases: []
+      qbit_default:
+  sonarr:
+    image: linuxserver/sonarr
+    restart: unless-stopped
+    volumes:
+      - "/ext_hdd/config/sonarr:/config" # sonarr config dir
+      - "/ext_hdd/media/:/media" # where
+    environment:
+      - PUID=1000 # Replace with your local user ID
+      - PGID=1000 # Replace with your local group ID
+    networks:
+      net:
+        aliases: []
+      qbit_default:
+  flaresolverr:
+    # DockerHub mirror flaresolverr/flaresolverr:latest
+    image: ghcr.io/flaresolverr/flaresolverr:latest
+    container_name: flaresolverr
+    environment:
+      - LOG_LEVEL=${LOG_LEVEL:-info}
+      - LOG_FILE=${LOG_FILE:-none}
+      - LOG_HTML=${LOG_HTML:-false}
+      - CAPTCHA_SOLVER=${CAPTCHA_SOLVER:-none}
+    volumes:
+      - /ext_hdd/config/flaresolver:/config
+    restart: unless-stopped
+    networks:
+      net:
+        aliases: []
+      qbit_default:
+  prowlarr:
+    image: lscr.io/linuxserver/prowlarr:latest
+    container_name: prowlarr
+    environment:
+      - PUID=1000 # Change to your local user ID
+      - PGID=1000 # Change to your local group ID
+    volumes:
+      - /ext_hdd/prowlarr/config:/config # App data persistence
+    restart: unless-stopped
+    networks:
+      net:
+        aliases: []
+      qbit_default:

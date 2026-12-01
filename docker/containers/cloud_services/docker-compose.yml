@@ -1,0 +1,32 @@
+services:
+  jellyfin:
+    image: jellyfin/jellyfin:latest
+    container_name: jellyfin
+    user: 1000:1000  # Optional: use a specific PUID/PGID
+    group_add:
+        - 987
+    #ports:
+    
+    volumes:
+      - /internal_hdd/jelly-config/jelly-config/:/config
+      - /internal_hdd/jelly-cache/:/cache
+      - /ext_hdd/media/movies/:/media/movies
+      - /ext_hdd/media/series/:/media/series
+    restart: unless-stopped
+    #runtime: nvidia
+    devices:
+      - /dev/dri/renderD128:/dev/dri/renderD128
+    #deploy:
+    #  resources:
+    #    reservations:
+    #      devices:
+    #        - /dev/dri/renderD129:/dev/dri/renderD129
+
+    #          count: all # or a specific number, e.g., 1
+    #          capabilities: [gpu]
+    #environment:
+    #  - NVIDIA_VISIBLE_DEVICES=all # Makes all GPUs visible to the container
+    #  - NVIDIA_DRIVER_CAPABILITIES=compute,video,utility # Grants necessary capabilities
+    #  - TZ=Asia/Kolkata
+
+

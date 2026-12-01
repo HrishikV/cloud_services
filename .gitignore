@@ -1,0 +1,85 @@
+# .gitignore
+
+# Environment files and credentials
+docker/**/*.env
+docker/**/*.env.*
+*.secrets
+*.key
+*.pem
+
+# Docker named volumes (managed by Docker, not files)
+docker/containers/*/data/
+docker/containers/*/*data/
+docker/containers/*/config/
+
+# Docker volume mounts from host
+ext_hdd/
+internal_hdd/
+
+# Docker socket
+/var/run/docker.sock
+
+# Logs
+*.log
+logs/
+*/*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor files
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.gitconfig
+
+# Backup files
+*.bak
+*.old
+*.tmp
+*~
+
+# Docker Compose override (local customizations)
+docker/**/docker-compose.override.yml
+
+# Node modules
+node_modules/
+
+# Python cache
+docker/containers/airflow/__pycache__/
+docker/containers/airflow/**/*.pyc
+
+# Generated/build artifacts
+dist/
+build/
+
+# Sensitive JSON
+docker/containers/nginx/data/nginx-proxy-manager/data/keys.json
+docker/containers/*/secrets/
+
+# Pi-hole live configs (contain host-specific DNS entries, IPs)
+docker/containers/pihole/etc-pihole/
+docker/containers/pihole/etc-dnsmasq.d/
+
+# Pi-hole runtime data
+docker/containers/pihole/etc-pihole/*.db*
+docker/containers/pihole/etc-pihole/*.lock
+docker/containers/pihole/etc-pihole/*.conf
+docker/containers/pihole/etc-pihole/dhcp.leases
+docker/containers/pihole/etc-pihole/versions
+docker/containers/pihole/etc-pihole/logrotate
+docker/containers/pihole/etc-pihole/cli_pw
+docker/containers/pihole/etc-pihole/tls*
+docker/containers/pihole/etc-pihole/listsCache/
+docker/containers/pihole/etc-pihole/config_backups/
+docker/containers/pihole/etc-pihole/gravity_backups/
+docker/containers/pihole/etc-pihole/gravity_old.db
+docker/containers/pihole/etc-pihole/migration_backup/
+
+# Stray/non-standard files
+*/1
+*/2

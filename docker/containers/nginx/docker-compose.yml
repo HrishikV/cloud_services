@@ -1,0 +1,50 @@
+# More info at https://github.com/pi-hole/docker-pi-hole/ and https://docs.pi-hole.net/
+networks:
+  # Create network for service -> service traffic.
+  net:
+    driver: 'bridge'
+  # wiki.js separately installed on this host
+  cloud_services_default:
+    external: true
+  wg-easy_wg:
+    external: true
+  nextcloud-aio:
+    external: true
+  trilum_notes_default:
+    external: true
+  qbit_default :
+    external: true
+  rawther_default:
+    external: true
+  airflow_default:
+    external: true
+  openwebui_default:
+    external: true
+  rarr_net:
+    external: true
+    # vaultwarden separately installed
+services:
+  nginx-proxy-manager:
+    image: 'jc21/nginx-proxy-manager:latest'
+    container_name: nginx-proxy-manager
+    restart: unless-stopped
+    networks:
+      net:
+        aliases: []
+      cloud_services_default: 
+      trilum_notes_default:
+      wg-easy_wg:
+      nextcloud-aio:
+      qbit_default:
+      rawther_default:
+      airflow_default:
+      openwebui_default:
+      rarr_net:
+    ports:
+      - '80:80' # Public HTTP port
+      - '81:81' # Admin interface port
+      - '443:443' # Public HTTPS port
+    volumes:
+      - './data/nginx-proxy-manager/data:/data'
+      - './data/nginx-proxy-manager/letsencrypt:/etc/letsencrypt'
+
